@@ -256,3 +256,12 @@ Sotto i pulsanti delle strofe si sceglie cosa fa la base quando arriva in fondo:
 successiva; dopo l'ultima torna alla strofa 1 ferma) oppure **🔁 Ripeti** (ricomincia la stessa
 strofa, senza fermarsi). Se con «Ripeti un pezzo» si fissa solo l'inizio e la base arriva in
 fondo, il pezzo si ripete da lì fino alla fine della strofa.
+
+## Sito di prova
+
+Le novità si provano prima su un sito separato, che vede solo chi ha il link:
+https://pilucaalb.github.io/coro-prova/ (lì «Canta e verifica» è sempre visibile).
+Il sito del coro resta https://pilucaalb.github.io/coro-prove/.
+
+- pubblicare sul **sito di prova**:  `git push`  (oppure `git push prova main`)
+- pubblicare per **tutto il coro**, quando la maestra è d'accordo:  `git push origin main`

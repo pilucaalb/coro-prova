@@ -7,7 +7,8 @@
 /* Per ora la funzione si vede solo a chi la sta provando: basta aprire una volta l'app con
    …/coro-prove/?prova (il telefono se lo ricorda). Con …/coro-prove/?normale si nasconde di nuovo.
    Quando sarà per tutti, basta mettere PER_TUTTI = true. */
-const PER_TUTTI = false;
+// Sul sito di prova (…/coro-prova/) la funzione è sempre visibile.
+const PER_TUTTI = location.pathname.includes('/coro-prova/');
 (() => {
   try {
     const q = new URLSearchParams(location.search);

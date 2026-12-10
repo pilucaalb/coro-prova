@@ -86,6 +86,7 @@ async function pulisciCopieVecchie() {
   const rev = Object.fromEntries(st.catalogo.brani.map(b => [b.cartella, b.rev || '']));
   for (const req of await c.keys()) {
     const u = new URL(req.url);
+    if (!u.pathname.startsWith(new URL('.', location.href).pathname)) continue;   // file dell'altro sito (prova/coro)
     const m = u.pathname.match(/\/(brani\/[^/]+)\//);
     if (!m || u.pathname.endsWith('catalogo.json')) continue;
     if ((u.searchParams.get('v') || '') !== rev[m[1]]) await c.delete(req);
