@@ -343,3 +343,4 @@ button:focus-visible, .bottone:focus-visible { outline: 3px solid var(--accento)
 .gruppo-modalita button { min-height: 44px; padding: 0.2em 0.9em; }
 .gruppo-modalita button[aria-pressed="true"] { background: var(--voce); border-color: var(--voce); color: #fff; font-weight: 700; }
 .spiega-modalita { margin: 8px 0 0; }
+.nome-app { margin: 0; font-size: 0.9rem; font-weight: 600; color: var(--accento); letter-spacing: 0.02em; }

@@ -266,7 +266,8 @@ async function paginaIniziale() {
   }
 
   app.replaceChildren(...[
-    h('h1', {}, 'Prove del coro'),
+    h('p', { class: 'nome-app' }, 'Prove del coro'),
+    h('h1', {}, 'Menù principale'),
     h('div', { class: 'mia-voce' },
       h('span', {}, 'La mia voce: ', h('strong', {}, voce.nome)),
       h('button', { onclick: () => {
@@ -443,7 +444,7 @@ async function paginaBrano(brano) {
   }, st.mostraPartitura ? '♫ Nascondi partitura' : '♫ Partitura') : null;
 
   app.replaceChildren(
-    h('button', { class: 'indietro', onclick: () => vai('#/') }, '‹ Tutti i brani'),
+    h('button', { class: 'indietro', onclick: () => vai('#/') }, '‹ Menù principale'),
     testata,
     h('div', { class: 'schede-voci', role: 'group', 'aria-label': 'Voce' },
       VOCI.map(v => h('button', {
