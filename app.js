@@ -272,12 +272,41 @@ async function paginaIniziale() {
       h('button', { onclick: () => {
         app.replaceChildren(h('h1', {}, 'Che voce canti?'), sceltaVoce(paginaIniziale));
       } }, 'Cambia')),
+    sceltaModalita(),
     h('button', { class: 'tasto-impostazioni', onclick: apriImpostazioni }, '⚙ Impostazioni'),
     h('h2', {}, 'Brani'),
     brani.length ? elenco : h('p', { class: 'nota' }, 'Non ci sono ancora brani.'),
     st.catalogo?.aggiornato ? h('p', { class: 'nota' }, 'Elenco aggiornato il ' + st.catalogo.aggiornato) : null,
     suggerimentoInstallazione(),
   ].filter(Boolean));
+}
+
+/* ---------- Modalità: Corista (standard) o Esperto (con «Canta e verifica») ---------- */
+
+const MODALITA = [
+  { id: 'standard', nome: 'Corista', spiega: 'Basi, testo che scorre e partiture.' },
+  { id: 'esperti', nome: 'Esperto', spiega: 'In più «🎤 Canta e verifica»: il telefono ascolta la tua voce ' +
+    '(con gli auricolari) e ti dice se sei intonato. Usala quando te lo indica la maestra.' },
+];
+
+function sceltaModalita() {
+  const attuale = modalitaEsperti() ? 'esperti' : 'standard';
+  const spiega = h('p', { class: 'nota spiega-modalita' }, MODALITA.find(m => m.id === attuale).spiega);
+  return h('div', { class: 'modalita' },
+    h('div', { class: 'riga-modalita' },
+      h('span', {}, 'Modalità:'),
+      h('span', { class: 'gruppo-modalita', role: 'group', 'aria-label': 'Modalità' },
+        MODALITA.map(m => h('button', {
+          'aria-pressed': String(m.id === attuale),
+          onclick: e => {
+            pref.set('modalita', m.id);
+            if (m.id === 'standard' && verifica.attiva) disattivaVerifica();
+            e.currentTarget.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+            e.currentTarget.setAttribute('aria-pressed', 'true');
+            spiega.textContent = m.spiega;
+          },
+        }, m.nome)))),
+    spiega);
 }
 
 /* ---------- Impostazioni ---------- */

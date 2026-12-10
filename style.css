@@ -334,3 +334,12 @@ button:focus-visible, .bottone:focus-visible { outline: 3px solid var(--accento)
 .gruppo-fine { display: inline-flex; gap: 6px; flex-wrap: wrap; }
 .gruppo-fine button { min-height: 38px; padding: 0.15em 0.8em; font-size: 0.9rem; }
 .gruppo-fine button[aria-pressed="true"] { background: var(--voce); border-color: var(--voce); color: #fff; font-weight: 700; }
+
+/* ---------- Modalità standard / per esperti ---------- */
+
+.modalita { margin-top: 12px; background: var(--carta); border: 2px solid var(--bordo); border-radius: var(--raggio); padding: 10px 12px; }
+.riga-modalita { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.gruppo-modalita { display: inline-flex; gap: 6px; }
+.gruppo-modalita button { min-height: 44px; padding: 0.2em 0.9em; }
+.gruppo-modalita button[aria-pressed="true"] { background: var(--voce); border-color: var(--voce); color: #fff; font-weight: 700; }
+.spiega-modalita { margin: 8px 0 0; }

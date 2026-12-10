@@ -4,22 +4,26 @@
    la voce con le note della sua parte, nel punto della base in cui ci si trova.
    Tutto avviene sul telefono: la voce non viene registrata né inviata. */
 
-/* Per ora la funzione si vede solo a chi la sta provando: basta aprire una volta l'app con
-   …/coro-prove/?prova (il telefono se lo ricorda). Con …/coro-prove/?normale si nasconde di nuovo.
-   Quando sarà per tutti, basta mettere PER_TUTTI = true. */
-// Sul sito di prova (…/coro-prova/) la funzione è sempre visibile.
-const PER_TUTTI = location.pathname.includes('/coro-prova/');
+/* «Canta e verifica» c'è solo nella modalità «Esperto», che ognuno sceglie nella pagina
+   iniziale (la maestra decide chi la usa e quando). Un link con ?esperti la attiva, ?standard la toglie.
+   I vecchi link ?prova / ?normale funzionano ancora. */
 (() => {
   try {
     const q = new URLSearchParams(location.search);
-    if (q.has('prova')) localStorage.setItem('coro.prova', 'true');
-    if (q.has('normale')) localStorage.removeItem('coro.prova');
+    if (q.has('esperti') || q.has('prova')) localStorage.setItem('coro.modalita', '"esperti"');
+    if (q.has('standard') || q.has('normale')) localStorage.setItem('coro.modalita', '"standard"');
+    if (localStorage.getItem('coro.prova') === 'true') {          // chi aveva già il vecchio link di prova
+      if (!localStorage.getItem('coro.modalita')) localStorage.setItem('coro.modalita', '"esperti"');
+      localStorage.removeItem('coro.prova');
+    }
   } catch { /* memoria non disponibile */ }
 })();
 
-function verificaVisibile() {
-  try { return PER_TUTTI || localStorage.getItem('coro.prova') === 'true'; } catch { return PER_TUTTI; }
+function modalitaEsperti() {
+  try { return JSON.parse(localStorage.getItem('coro.modalita') || '"standard"') === 'esperti'; } catch { return false; }
 }
+
+function verificaVisibile() { return modalitaEsperti(); }
 
 const verifica = {
   attiva: false,
