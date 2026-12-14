@@ -344,3 +344,7 @@ button:focus-visible, .bottone:focus-visible { outline: 3px solid var(--accento)
 .gruppo-modalita button[aria-pressed="true"] { background: var(--voce); border-color: var(--voce); color: #fff; font-weight: 700; }
 .spiega-modalita { margin: 8px 0 0; }
 .nome-app { margin: 0; font-size: 0.9rem; font-weight: 600; color: var(--accento); letter-spacing: 0.02em; }
+/* due pulsanti affiancati della stessa larghezza; il testo lungo può andare a capo */
+.riga-modalita { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.gruppo-modalita { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.gruppo-modalita button { min-height: 52px; line-height: 1.2; white-space: normal; }

@@ -230,7 +230,7 @@ canta (servono gli auricolari) e confronta la voce con le note della sua parte:
 Intonata = entro un quarto di tono; cantare la parte un'ottava sopra o sotto va bene.
 La voce non viene registrata né inviata: tutto avviene sul telefono.
 
-**Si vede solo in modalità Esperto** (vedi sotto); prima era nascosta: la vede solo chi apre una volta l'app con
+**Si vede solo in modalità «Mi metto alla prova»** (vedi sotto); prima era nascosta: la vede solo chi apre una volta l'app con
 https://pilucaalb.github.io/coro-prove/?prova (il telefono se lo ricorda; con `?normale`
 si nasconde di nuovo). Per mostrarla a tutti: in `verifica.js` mettere `PER_TUTTI = true`.
 
@@ -266,13 +266,13 @@ Il sito del coro resta https://pilucaalb.github.io/coro-prove/.
 - pubblicare sul **sito di prova**:  `git push`  (oppure `git push prova main`)
 - pubblicare per **tutto il coro**, quando la maestra è d'accordo:  `git push origin main`
 
-## Modalità Corista / Esperto
+## Modalità Esercizio / Mi metto alla prova
 
 Nella pagina iniziale ognuno sceglie la modalità:
 
-- **Corista** (predefinita): basi, testo che scorre, partiture — l'app di sempre;
-- **Esperto**: in più «🎤 Canta e verifica» e la scelta della tolleranza nelle impostazioni.
+- **Esercizio** (predefinita): basi, testo che scorre, partiture — l'app di sempre;
+- **Mi metto alla prova**: in più «🎤 Canta e verifica» e la scelta della tolleranza nelle impostazioni.
 
-La maestra decide chi usa la modalità Esperto e quando. Un link con `?esperti`
-(https://pilucaalb.github.io/coro-prove/?esperti) apre l'app già in modalità Esperto;
-con `?standard` si torna a Corista.
+La maestra decide chi usa la modalità «Mi metto alla prova» e quando. Un link con `?esperti`
+(https://pilucaalb.github.io/coro-prove/?esperti) apre l'app già in modalità «Mi metto alla prova»;
+con `?standard` si torna a Esercizio.

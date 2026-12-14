@@ -282,11 +282,11 @@ async function paginaIniziale() {
   ].filter(Boolean));
 }
 
-/* ---------- Modalità: Corista (standard) o Esperto (con «Canta e verifica») ---------- */
+/* ---------- Modalità: Esercizio (standard) o «Mi metto alla prova» (con «Canta e verifica») ---------- */
 
 const MODALITA = [
-  { id: 'standard', nome: 'Corista', spiega: 'Basi, testo che scorre e partiture.' },
-  { id: 'esperti', nome: 'Esperto', spiega: 'In più «🎤 Canta e verifica»: il telefono ascolta la tua voce ' +
+  { id: 'standard', nome: 'Esercizio', spiega: 'Basi, testo che scorre e partiture.' },
+  { id: 'esperti', nome: 'Mi metto alla prova', spiega: 'In più «🎤 Canta e verifica»: il telefono ascolta la tua voce ' +
     '(con gli auricolari) e ti dice se sei intonato. Usala quando te lo indica la maestra.' },
 ];
 

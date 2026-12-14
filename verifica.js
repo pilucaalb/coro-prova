@@ -4,7 +4,7 @@
    la voce con le note della sua parte, nel punto della base in cui ci si trova.
    Tutto avviene sul telefono: la voce non viene registrata né inviata. */
 
-/* «Canta e verifica» c'è solo nella modalità «Esperto», che ognuno sceglie nella pagina
+/* «Canta e verifica» c'è solo nella modalità «Mi metto alla prova», che ognuno sceglie nella pagina
    iniziale (la maestra decide chi la usa e quando). Un link con ?esperti la attiva, ?standard la toglie.
    I vecchi link ?prova / ?normale funzionano ancora. */
 (() => {
